@@ -24,6 +24,19 @@ process.stdin.pipe(createStream(processor)).pipe(process.stdout)
 ```
 
 
+## Security
+
+`uniorg-parse` parses the entire document synchronously and builds a syntax tree in memory.
+Even a small document can take a long time to parse. Using `await processor.process(...)`
+does not move parsing off the main thread.
+
+When processing untrusted input, including uploads and contributions to automated builds:
+
+- Run the parser in a worker or separate process so it cannot block the server's event loop or freeze the browser UI.
+- Enforce a deadline from outside the worker or process and terminate it if it runs too long. A timer on the parsing thread cannot interrupt a synchronous parse.
+- Limit input size, memory per job, and the number of concurrent jobs.
+- Keep parser options under application control. Some options determine how regular expressions are built.
+
 ## API
 
 

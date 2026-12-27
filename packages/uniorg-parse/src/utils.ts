@@ -2,6 +2,7 @@ import type { ParseOptions } from './parse-options.js';
 
 export class OrgRegexUtils {
   private options: ParseOptions;
+  private cachedLinkTypesRe?: string;
 
   constructor(options: ParseOptions) {
     this.options = options;
@@ -27,7 +28,9 @@ export class OrgRegexUtils {
   }
 
   public linkTypesRe(): string {
-    return '(' + this.options.linkTypes.map(escapeRegExp).join('|') + '):';
+    // Used for every candidate object, so only build it once.
+    return (this.cachedLinkTypesRe ??=
+      '(' + this.options.linkTypes.map(escapeRegExp).join('|') + '):');
   }
 
   /**

@@ -69,8 +69,12 @@ export class Reader {
   }
 
   public lookingAt(regex: RegExp): RegExpExecArray | null {
-    const m = this.match(regex);
-    return m?.index === 0 ? m : null;
+    // Sticky, so that a failed match does not search the rest of the buffer.
+    const sticky = new RegExp(
+      regex.source,
+      regex.flags.replace(/[gy]/g, '') + 'y'
+    );
+    return this.match(sticky);
   }
 
   public forceMatch(regex: RegExp): RegExpExecArray {

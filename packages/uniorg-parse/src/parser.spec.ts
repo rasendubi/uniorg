@@ -482,7 +482,10 @@ I have no :END:`
 
     itParses('custom type wrapping a url', `[[card:https://example.com]]`);
 
-    itParses('leading whitespace is not a link type', `[[ https://example.com]]`);
+    itParses(
+      'leading whitespace is not a link type',
+      `[[ https://example.com]]`
+    );
 
     itParses(
       'multiline description',
@@ -1161,4 +1164,11 @@ not next line`
 
   // See https://github.com/rasendubi/uniorg/issues/98
   itParses('zero-width whitespace as emphasis separator', `~code~\u200bhello`);
+
+  it('preserves repeated object-start characters as plain text', () => {
+    const value = '{'.repeat(50_000);
+    expect(parse(value).children).toMatchObject([
+      { type: 'paragraph', children: [{ type: 'text', value }] },
+    ]);
+  });
 });

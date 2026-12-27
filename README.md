@@ -76,6 +76,13 @@ This repository contains the following packages:
 [orgast-util-to-string]: https://github.com/rasendubi/uniorg/tree/main/packages/orgast-util-to-string
 [orgast-util-visit-ids]: https://github.com/rasendubi/uniorg/tree/main/packages/orgast-util-visit-ids
 
+# Security
+
+`uniorg-parse` runs synchronously, even when you use `await processor.process(...)`.
+Parse untrusted documents in a worker or separate process, not on the main thread.
+This includes documents from untrusted contributors in automated builds.
+See [parser security guidance](./packages/uniorg-parse/README.md#security) for time and resource limits.
+
 # unified
 
 uniorg is compatible with [unified](https://github.com/unifiedjs/unified) ecosystem, so you can take advantage of many existing plugins.
