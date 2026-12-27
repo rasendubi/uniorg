@@ -1,5 +1,11 @@
 # uniorg-parse
 
+## 3.2.3
+
+### Patch Changes
+
+- [`19c08f6`](https://github.com/rasendubi/uniorg/commit/19c08f68eacd4f4c80c54ee63d2e48b3499e0165) Thanks [@salemalem](https://github.com/salemalem)! - Fix a case of quadratic parsing time caused by unnecessary searches during inline markup recognition. Parsing remains synchronous. Run the parser in a worker or separate process when handling untrusted input.
+
 ## 3.2.2
 
 ### Patch Changes
