@@ -18,7 +18,7 @@
 
 I want to publish my braindump from org-mode notes. None of the parsers I tried have provided enough precision.
 
-uniorg strives for parsing accuracy rather than speed or ease of writing the parser.
+Uniorg aims to parse Org files quickly and accurately. When speed and Org-mode compatibility conflict, compatibility comes first.
 
 uniorg follows [Org Syntax][org-syntax] and [Org Element API][org-element-api]. It draws heavily from [org-element.el][org-element], which means uniorg sees org files the same way as org-mode does. The code is full of regexes but that's exactly how org-mode parses files.
 
@@ -78,10 +78,13 @@ This repository contains the following packages:
 
 # Security
 
+Uniorg is designed primarily for trusted Org documents, such as your own notes and blog posts.
 `uniorg-parse` runs synchronously, even when you use `await processor.process(...)`.
-Parse untrusted documents in a worker or separate process, not on the main thread.
-This includes documents from untrusted contributors in automated builds.
-See [parser security guidance](./packages/uniorg-parse/README.md#security) for time and resource limits.
+For untrusted documents, including contributions to automated builds, use a worker or separate
+process and [enforce time and resource limits](./packages/uniorg-parse/README.md#security).
+
+Only the latest release of each package receives security fixes. See our
+[security policy](./SECURITY.md) for supported versions and how to report vulnerabilities privately.
 
 # unified
 
