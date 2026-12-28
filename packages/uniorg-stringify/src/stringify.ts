@@ -52,7 +52,7 @@ function stringifyOne(
 
   const result: string[] = [];
 
-  if ('affiliated' in node) {
+  if ('affiliated' in node && node.affiliated) {
     result.push(stringifyAffiliated(node.affiliated, options));
   }
 
