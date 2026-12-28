@@ -1416,7 +1416,7 @@ class Parser {
       return u(
         'table',
         this.addPosition(
-          { tableType, tblfm, contentsBegin, contentsEnd },
+          { affiliated, tableType, tblfm, contentsBegin, contentsEnd },
           start,
           end
         ),

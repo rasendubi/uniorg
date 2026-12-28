@@ -5391,6 +5391,7 @@ contentsBegin: 0
 contentsEnd: 59
 children:
   - type: "table"
+    affiliated: {}
     tableType: "org"
     tblfm: ""
     contentsBegin: 1
@@ -5437,12 +5438,53 @@ children:
                 value: "value2"
 `;
 
+exports[`org/parser > table with affiliated keywords 1`] = `
+type: "org-data"
+contentsBegin: 0
+contentsEnd: 44
+children:
+  - type: "table"
+    affiliated:
+      NAME: "tbl"
+      CAPTION:
+        - - type: "text"
+            value: "caption"
+    tableType: "org"
+    tblfm: ""
+    contentsBegin: 32
+    contentsEnd: 44
+    children:
+      - type: "table-row"
+        rowType: "standard"
+        contentsBegin: 33
+        contentsEnd: 37
+        children:
+          - type: "table-cell"
+            contentsBegin: 34
+            contentsEnd: 35
+            children:
+              - type: "text"
+                value: "1"
+      - type: "table-row"
+        rowType: "standard"
+        contentsBegin: 39
+        contentsEnd: 43
+        children:
+          - type: "table-cell"
+            contentsBegin: 40
+            contentsEnd: 41
+            children:
+              - type: "text"
+                value: "2"
+`;
+
 exports[`org/parser > table with format 1`] = `
 type: "org-data"
 contentsBegin: 0
 contentsEnd: 39
 children:
   - type: "table"
+    affiliated: {}
     tableType: "org"
     tblfm: "$2=$1^2::$3=$1^3"
     contentsBegin: 1

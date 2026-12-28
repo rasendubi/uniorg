@@ -797,6 +797,16 @@ not a block
   );
 
   itParses(
+    'table with affiliated keywords',
+    `
+#+NAME: tbl
+#+CAPTION: caption
+| 1 |
+| 2 |
+`
+  );
+
+  itParses(
     'table with format',
     `
 | 1 |
