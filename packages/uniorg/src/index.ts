@@ -254,14 +254,14 @@ export interface SpecialBlock extends GreaterElement, WithAffiliatedKeywords {
 }
 
 export type Table = TableOrg | TableTableEl;
-export interface TableOrg extends GreaterElement {
+export interface TableOrg extends GreaterElement, WithAffiliatedKeywords {
   type: 'table';
   /** Formulas associated to the table, if any. */
   tblfm: string | null;
   tableType: 'org';
   children: TableRow[];
 }
-export interface TableTableEl extends Node {
+export interface TableTableEl extends Node, WithAffiliatedKeywords {
   type: 'table';
   /** Formulas associated to the table, if any. */
   tblfm: string | null;
